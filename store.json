@@ -1,0 +1,31 @@
+﻿{
+  "seq": 6,
+  "channels": ["general", "dev-lab", "random"],
+  "friends": ["Alex", "Maya", "Devon", "Sora"],
+  "profiles": {
+    "ItsDev": {
+      "name": "ItsDev",
+      "bio": "Building fast local web apps and testing sync.",
+      "joinedSince": "2026-08-01",
+      "frame": "frame-ring-blue",
+      "nameColor": "#2563eb",
+      "badge": "BUILDER",
+      "pfp": ""
+    }
+  },
+  "messages": {
+    "general": [
+      { "id": "m1", "user": "ItsDev", "role": "Builder", "text": "pre powered?", "time": "11:53 AM", "reactions": {}, "replyTo": null },
+      { "id": "m2", "user": "ItsDev", "role": "Builder", "text": "maybe mb", "time": "11:53 AM", "reactions": {}, "replyTo": null },
+      { "id": "m3", "user": "ItsDev", "role": "Builder", "text": "bruh Im alone here", "time": "11:53 AM", "reactions": {}, "replyTo": null },
+      { "id": "m4", "user": "ItsDev", "role": "Builder", "text": "btw still on development", "time": "11:53 AM", "reactions": {}, "replyTo": null },
+      { "id": "m5", "user": "ItsDev", "role": "Builder", "text": "And get it to work on :D", "time": "11:53 AM", "reactions": {}, "replyTo": null }
+    ],
+    "dev-lab": [],
+    "random": [
+      { "id": "m6", "user": "ItsDev", "role": "Builder", "text": "Random channel online", "time": "11:53 AM", "reactions": {}, "replyTo": null }
+    ]
+  },
+  "friendRequests": [],
+  "notifications": []
+}

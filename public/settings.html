@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatApp — Settings &amp; System</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/inbox.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="theme-blue-white rounded-ui">
+  <div class="settings-shell">
+    <header class="topbar settings-top">
+      <div class="channel-meta">
+        <h1>Preferences &amp; Node Control</h1>
+      </div>
+      <a href="index.html" class="btn-secondary">Back to Chat</a>
+    </header>
+
+    <section class="card-grid">
+      <article class="panel-card">
+        <h2>Theme &amp; Shape</h2>
+        <p class="muted">Choose Black &amp; White, Blue &amp; White, or Obsidian.</p>
+        <div class="theme-grid">
+          <button type="button" class="theme-card" data-theme="theme-blue-white">
+            <span class="swatch swatch-blue-white"></span>
+            <span>Blue &amp; White</span>
+          </button>
+          <button type="button" class="theme-card" data-theme="theme-bw">
+            <span class="swatch swatch-bw"></span>
+            <span>Black &amp; White</span>
+          </button>
+          <button type="button" class="theme-card" data-theme="theme-obsidian">
+            <span class="swatch swatch-obsidian"></span>
+            <span>Obsidian</span>
+          </button>
+        </div>
+        <label class="checkbox-row">
+          <input id="roundedUiToggle" type="checkbox" checked />
+          <span>Rounded UI corners</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="autoCompactToggle" type="checkbox" checked />
+          <span>Auto compact mode on narrow desktop</span>
+        </label>
+      </article>
+
+      <article class="panel-card">
+        <h2>Identity &amp; Density</h2>
+        <label class="field-label" for="settingsUsername">Default Display Name</label>
+        <input id="settingsUsername" class="field-input" type="text" maxlength="24" />
+
+        <label class="field-label" for="settingsRole">Role Tag</label>
+        <select id="settingsRole" class="field-input">
+          <option value="Builder">Builder</option>
+          <option value="Scripter">Scripter</option>
+          <option value="Tester">Tester</option>
+          <option value="Host">Host</option>
+        </select>
+
+        <label class="checkbox-row">
+          <input id="compactModeToggle" type="checkbox" />
+          <span>Force compact message spacing</span>
+        </label>
+      </article>
+
+      <article class="panel-card">
+        <h2>Host &amp; Data Management</h2>
+        <div class="stat-row"><span>Server Uptime</span><strong id="sysUptime">0s</strong></div>
+        <div class="stat-row"><span>Total Memory</span><strong id="sysTotalRam">-- MB</strong></div>
+        <div class="stat-row"><span>Stored Messages</span><strong id="sysTotalMsgs">0</strong></div>
+        <div class="action-row">
+          <button id="exportJsonBtn" type="button" class="btn-secondary">Export JSON</button>
+          <button id="clearAllBtn" type="button" class="btn-danger">Clear All Messages</button>
+        </div>
+        <div id="statusBanner" class="status-banner hidden"></div>
+      </article>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

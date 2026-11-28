@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatApp — Main</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />`n  <link rel="stylesheet" href="css/tabs-fullscreen.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/inbox.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="theme-blue-white rounded-ui">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-bar">
+        <span class="brand-mark">&gt;_</span>
+        <div>
+          <div class="brand-title">ChatApp</div>
+          <div class="brand-sub">LOCAL NODE</div>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <span id="modeTabIndicator" class="mode-tab-glider" aria-hidden="true"></span>
+        <button id="tabChannelsBtn" type="button" class="mode-tab active" data-mode="channels">Channels</button>
+        <button id="tabDmsBtn" type="button" class="mode-tab" data-mode="dms">
+          Messages <span id="dmUnreadBadge" class="mini-pill hidden">0</span>
+        </button>
+      </div>
+
+      <div id="channelsPane" class="sidebar-section tab-panel-anim">
+        <div class="section-head">
+          <span>CHANNELS</span>
+          <button id="toggleNewChannelBtn" class="icon-btn" type="button" title="New channel">+</button>
+        </div>
+        <form id="newChannelForm" class="channel-create hidden">
+          <input id="newChannelInput" type="text" placeholder="channel-name" maxlength="24" />
+          <button type="submit" class="btn-accent">Add</button>
+        </form>
+        <nav id="channelList" class="channel-list" aria-label="Channels"></nav>
+      </div>
+
+      <div id="dmsPane" class="sidebar-section tab-panel-anim hidden">
+        <div class="section-head">
+          <span>DIRECT MESSAGES</span>
+        </div>
+        <input id="friendSearchInput" class="friend-search" type="search" placeholder="Search friends or people..." />
+        <nav id="friendList" class="friend-list" aria-label="Direct messages"></nav>
+      </div>
+
+            <div id="itsDevBadgePanel" class="sidebar-section telemetry-box hidden">
+        <div class="section-head">
+          <span>ITSDEV BADGE PANEL</span>
+          <span class="badge">ADMIN</span>
+        </div>
+        <form id="itsDevBadgeForm" style="display:flex;flex-direction:column;gap:6px;">
+          <input id="badgeTargetUserInput" class="field-input" style="padding:6px 8px;font-size:0.82rem;" type="text" maxlength="24" placeholder="Target username (e.g. Alex)" required />
+          <input id="badgeCustomValueInput" class="field-input" style="padding:6px 8px;font-size:0.82rem;" type="text" maxlength="18" placeholder="Custom badge (e.g. VIP, DEV)" required />
+          <button type="submit" class="btn-accent" style="padding:6px 10px;font-size:0.8rem;">Give Badge</button>
+        </form>
+        <div id="badgePanelStatus" class="muted" style="font-size:0.75rem;margin-top:6px;"></div>
+      </div>
+      <div class="sidebar-section telemetry-box">
+        <div class="section-head">
+          <span>SYNC &amp; TELEMETRY</span>
+          <span id="syncPulseDot" class="sync-dot" title="Sync status"></span>
+        </div>
+        <div class="stat-row"><span>Sync State</span><strong id="statSyncMode">SYNCED</strong></div>
+        <div class="stat-row"><span>Messages</span><strong id="statMessages">0</strong></div>
+        </div>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="nav-link-btn" style="margin-bottom:6px;">Open Profile Page</a>
+        <a href="settings.html" class="nav-link-btn">Settings &amp; Node Info</a>
+      </div>
+    </aside>
+
+    <main class="chat-stage">
+      <header class="topbar">
+        <div class="channel-meta">
+          <span id="targetPrefix" class="hash">#</span>
+          <h1 id="activeTargetTitle">general</h1>
+          <span id="messageCountBadge" class="badge">0 msgs</span>
+          <span id="compactBadge" class="badge hidden">COMPACT</span>
+        </div>
+
+        <div class="topbar-controls">
+          <input id="searchInput" class="search-input" type="search" placeholder="Filter messages..." />
+          <button id="fullscreenBtn" type="button" class="fullscreen-btn" title="Toggle Full Screen">
+            <span id="fullscreenIcon">[ ]</span>
+            <span id="fullscreenLabel">Full Screen</span>
+          </button>
+          <button id="syncToggleBtn" type="button" class="sync-toggle-btn synced" title="Toggle Sync / De-Sync">
+            <span class="sync-indicator"></span>
+            <span id="syncToggleLabel">Synced</span>
+          </button>
+          <button id="toggleInboxBtn" type="button" class="inbox-trigger">
+            Inbox <span id="inboxCountBadge" class="inbox-count">0</span>
+          </button>
+
+          <a id="rightCornerProfile" href="profile.html" class="corner-profile-card" title="Open profile page">
+            <div id="cornerPfpFrame" class="pfp-frame frame-ring-blue small">
+              <img id="cornerPfpImg" class="pfp-img hidden" alt="Avatar" />
+              <span id="cornerPfpFallback" class="pfp-fallback">US</span>
+            </div>
+            <div class="corner-meta">
+              <span id="cornerNameDisplay" class="corner-name">User</span>
+              <span id="cornerBadgeDisplay" class="corner-badge">MEMBER</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <section id="messagesList" class="messages-feed" aria-live="polite"></section>
+
+      <footer class="composer-wrap">
+        <div id="replyBar" class="reply-bar hidden">
+          <div class="reply-info">
+            <span class="reply-label">Replying to <strong id="replyTargetUser">User</strong>:</span>
+            <span id="replyTargetPreview" class="reply-preview"></span>
+          </div>
+          <button id="cancelReplyBtn" type="button" class="icon-btn" title="Cancel reply">x</button>
+        </div>
+        <div id="typingIndicatorBar" class="typing-bar hidden"></div>
+        <form id="chatForm" class="composer-form">
+          <textarea id="messageInput" rows="2" placeholder="Write a message (short or large text)... Enter to send" required></textarea>
+          <button type="submit" class="btn-send">Send</button>
+        </form>
+      </footer>
+    </main>
+
+    <aside id="inboxDrawer" class="inbox-drawer hidden" aria-label="Inbox">
+      <div class="inbox-head">
+        <h2>Inbox</h2>
+        <div class="inbox-head-actions">
+          <button id="markReadBtn" type="button" class="chip-btn">Mark read</button>
+          <button id="closeInboxBtn" type="button" class="icon-btn" aria-label="Close inbox">x</button>
+        </div>
+      </div>
+
+      <div class="inbox-tabs">
+        <button type="button" class="inbox-tab active" data-inbox-tab="requests">
+          Friend Requests <span id="reqBadge" class="mini-pill">0</span>
+        </button>
+        <button type="button" class="inbox-tab" data-inbox-tab="alerts">
+          Alerts <span id="alertBadge" class="mini-pill">0</span>
+        </button>
+      </div>
+
+      <div id="inboxRequestsPanel" class="inbox-body tab-panel-anim"></div>
+      <div id="inboxAlertsPanel" class="inbox-body tab-panel-anim hidden"></div>
+    </aside>
+  </div>
+
+  <!-- Quick Profile Modal when clicking a user's name in chat -->
+  <div id="profileModalBackdrop" class="profile-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="profile-modal-card">
+      <div class="profile-modal-head">
+        <h2 id="profileModalTitle">User Profile</h2>
+        <button id="closeProfileModalBtn" type="button" class="icon-btn" aria-label="Close profile">x</button>
+      </div>
+
+      <div class="profile-hero-row">
+        <div id="modalPfpFrame" class="pfp-frame frame-ring-blue large">
+          <img id="modalPfpImg" class="pfp-img hidden" alt="Profile picture" />
+          <span id="modalPfpFallback" class="pfp-fallback">US</span>
+        </div>
+        <div class="profile-hero-info">
+          <div class="profile-name-line">
+            <span id="modalDisplayName" class="profile-big-name">User</span>
+            <span id="modalBadgePill" class="profile-badge-pill">MEMBER</span>
+          </div>
+          <div class="profile-joined-line">Joined since: <strong id="modalJoinedDate">2026-08-01</strong></div>
+          <div id="modalBioText" class="profile-bio-view"></div>
+        </div>
+      </div>
+
+      <div class="profile-save-row">
+        <a id="openFullProfileLink" href="profile.html" class="btn-accent">Open Full Profile Page</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Right-Click Menu -->
+  <div id="msgContextMenu" class="ctx-menu hidden" role="menu">
+    <div class="ctx-section-label">REACTIONS</div>
+    <div id="ctxReactionRow" class="ctx-reaction-row"></div>
+    <div class="ctx-divider"></div>
+    <button type="button" id="ctxReplyBtn" class="ctx-item" role="menuitem">Reply</button>
+    <button type="button" id="ctxForwardBtn" class="ctx-item" role="menuitem">Forward to #general</button>
+    <button type="button" id="ctxShareBtn" class="ctx-item" role="menuitem">Share / Copy Link</button>
+    <div class="ctx-divider"></div>
+    <button type="button" id="ctxDeleteBtn" class="ctx-item ctx-danger" role="menuitem">Delete</button>
+  </div>
+
+  <div id="toastBanner" class="toast-banner hidden"></div>
+
+  <script src="js/storage.js"></script>`n  <script src="js/auth.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+

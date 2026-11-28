@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatApp — Login &amp; Sign Up</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="theme-blue-white rounded-ui">
+  <div class="auth-page">
+    <section class="auth-card" aria-label="Authentication">
+      <div class="auth-header">
+        <div class="brand-bar" style="border:none;padding:0;margin:0;">
+          <span class="brand-mark">&gt;_</span>
+          <div>
+            <div class="brand-title">ChatApp</div>
+            <div class="brand-sub">SESSION AUTH</div>
+          </div>
+        </div>
+        <a href="Main.html" class="chip-btn">Main</a>
+      </div>
+
+      <div id="activeSessionBox" class="auto-login-box hidden">
+        <div>
+          <div>Auto-logged in as <strong id="sessionUserLabel">User</strong></div>
+          <div class="muted" style="font-size:0.75rem;">Stays signed in across reloads</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <a href="Main.html" class="btn-accent" style="padding:6px 10px;font-size:0.78rem;">Enter Main</a>
+          <button id="signOutBtn" type="button" class="chip-btn">Log Out</button>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="showLoginTab" type="button" class="auth-tab active" role="tab">Log In</button>
+        <button id="showSignupTab" type="button" class="auth-tab" role="tab">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form tab-panel-anim">
+        <div>
+          <label class="field-label" for="loginUsername">Username</label>
+          <input id="loginUsername" class="field-input" type="text" maxlength="24" placeholder="Enter your username" required />
+        </div>
+
+        <div>
+          <label class="field-label" for="loginRole">Role</label>
+          <select id="loginRole" class="field-input">
+            <option value="Builder">Builder</option>
+            <option value="Scripter">Scripter</option>
+            <option value="Tester">Tester</option>
+            <option value="Host">Host</option>
+          </select>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="autoLoginCheckbox" type="checkbox" checked />
+          <span>Auto Logger In (do not ask again on reload)</span>
+        </label>
+
+        <button type="submit" class="btn-send">Log In &amp; Continue</button>
+      </form>
+
+      <form id="signupForm" class="auth-form tab-panel-anim hidden">
+        <div>
+          <label class="field-label" for="signupUsername">New Username</label>
+          <input id="signupUsername" class="field-input" type="text" maxlength="24" placeholder="Pick a username" required />
+        </div>
+
+        <div class="profile-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="field-label" for="signupRole">Role</label>
+            <select id="signupRole" class="field-input">
+              <option value="Builder">Builder</option>
+              <option value="Scripter">Scripter</option>
+              <option value="Tester">Tester</option>
+              <option value="Host">Host</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="signupBadge">Badge</label>
+            <input id="signupBadge" class="field-input" type="text" maxlength="18" value="MEMBER" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="signupBio">About / Bio</label>
+          <input id="signupBio" class="field-input" type="text" maxlength="240" placeholder="Short bio..." />
+        </div>
+
+        <label class="checkbox-row">
+          <input id="signupAutoLoginCheckbox" type="checkbox" checked />
+          <span>Auto Logger In after Sign Up</span>
+        </label>
+
+        <button type="submit" class="btn-send">Create Account &amp; Enter</button>
+      </form>
+
+      <div id="authStatus" class="status-banner hidden"></div>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
+

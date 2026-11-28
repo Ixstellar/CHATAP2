@@ -1,0 +1,124 @@
+﻿@keyframes msgTweenIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.003);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tabSwitchSlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(10px, 4px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes btnSpringPress {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@keyframes msgSyncHighlight {
+  0% {
+    box-shadow: inset 4px 0 0 var(--accent);
+    background: var(--bg-elevated);
+  }
+  100% {
+    box-shadow: inset 0 0 0 transparent;
+    background: var(--bg-panel);
+  }
+}
+
+@keyframes menuPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulseSync {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+.tab-panel-anim:not(.hidden) {
+  animation: tabSwitchSlide 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.msg-tween-enter {
+  animation: msgTweenIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.msg-synced-flash {
+  animation: msgTweenIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both,
+             msgSyncHighlight 950ms ease-out both;
+}
+
+.ctx-menu:not(.hidden) {
+  animation: menuPop 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.sync-dot.paused {
+  background: #ea580c;
+}
+
+.sync-dot.pulsing {
+  animation: pulseSync 420ms ease-in-out;
+}
+
+button,
+.nav-link-btn,
+.chip-btn,
+.mode-tab,
+.fullscreen-btn,
+.inbox-trigger,
+.sync-toggle-btn,
+.corner-profile-card,
+.ctx-item {
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 160ms ease,
+              transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:hover,
+.nav-link-btn:hover,
+.chip-btn:hover {
+  transform: translateY(-1px);
+}
+
+button:active,
+.nav-link-btn:active,
+.chip-btn:active {
+  animation: btnSpringPress 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}

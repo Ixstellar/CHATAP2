@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatApp — Profile</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="theme-blue-white rounded-ui">
+  <div class="settings-shell">
+    <header class="topbar">
+      <div class="channel-meta">
+        <h1>Member Profile</h1>
+      </div>
+      <div class="topbar-controls">
+        <a href="Main.html" class="btn-secondary" style="width:auto;">Back to Main</a>
+        <a href="settings.html" class="btn-secondary" style="width:auto;">Settings</a>
+      </div>
+    </header>
+
+    <section class="card-grid">
+      <article class="panel-card">
+        <h2>Profile Preview</h2>
+        <div class="profile-hero-row">
+          <div id="pagePfpFrame" class="pfp-frame frame-ring-blue large">
+            <img id="pagePfpImg" class="pfp-img hidden" alt="Profile picture" />
+            <span id="pagePfpFallback" class="pfp-fallback">US</span>
+          </div>
+          <div class="profile-hero-info">
+            <div class="profile-name-line">
+              <span id="pageDisplayName" class="profile-big-name">User</span>
+              <span id="pageBadgePill" class="profile-badge-pill">MEMBER</span>
+            </div>
+            <div class="profile-joined-line">Joined since: <strong id="pageJoinedDate">2026-08-01</strong></div>
+            <div id="pageBioText" class="profile-bio-view"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">Inspect Another User</div>
+          <div id="userSwitchButtons" class="quick-bar"></div>
+        </div>
+      </article>
+
+      <article id="selfEditorCard" class="panel-card">
+        <h2>Edit Your Profile</h2>
+
+        <label class="field-label" for="pageNameInput">Display Name</label>
+        <input id="pageNameInput" class="field-input" type="text" maxlength="24" />
+
+        <label class="field-label" for="pageBioInput">Info / About</label>
+        <textarea id="pageBioInput" class="field-input" rows="3" maxlength="240"></textarea>
+
+        <div class="profile-two-col">
+          <div>
+            <label class="field-label" for="pageJoinedInput">Joined Since</label>
+            <input id="pageJoinedInput" class="field-input" type="date" />
+          </div>
+          <div>
+            <label class="field-label" for="pageBadgeInput">Badge</label>
+            <input id="pageBadgeInput" class="field-input" type="text" maxlength="18" />
+          </div>
+        </div>
+
+        <div class="profile-two-col">
+          <div>
+            <label class="field-label" for="pageFrameSelect">Profile Frame</label>
+            <select id="pageFrameSelect" class="field-input">
+              <option value="frame-ring-blue">Blue Ring</option>
+              <option value="frame-ring-cyan">Cyan Glow</option>
+              <option value="frame-ring-gold">Gold Crown</option>
+              <option value="frame-ring-emerald">Emerald Pulse</option>
+              <option value="frame-ring-violet">Violet Frame</option>
+              <option value="frame-ring-bw">Monochrome Border</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="pageColorInput">Name Color</label>
+            <input id="pageColorInput" class="field-input color-picker" type="color" value="#2563eb" />
+          </div>
+        </div>
+
+        <div class="pfp-upload-row">
+          <label class="btn-secondary pfp-file-label">
+            Change PFP Image
+            <input id="pagePfpFile" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="pageResetPfpBtn" type="button" class="chip-btn">Reset PFP</button>
+        </div>
+
+        <div class="profile-save-row">
+          <button id="pageSaveBtn" type="button" class="btn-accent">Save Profile</button>
+        </div>
+        <div id="profileSaveStatus" class="status-banner hidden"></div>
+      </article>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>`n  <script src="js/auth.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/profile-page.js"></script>
+</body>
+</html>
+

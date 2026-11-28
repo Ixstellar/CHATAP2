@@ -1,0 +1,44 @@
+﻿body.theme-blue-white {
+  --bg-app: #eef4ff;
+  --bg-sidebar: #ffffff;
+  --bg-stage: #f5f9ff;
+  --bg-panel: #ffffff;
+  --bg-elevated: #e8f1ff;
+  --bg-input: #f8fbff;
+  --border-subtle: #c7dafc;
+  --text-primary: #0f172a;
+  --text-secondary: #1e3a8a;
+  --text-muted: #475569;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+}
+
+body.theme-bw {
+  --bg-app: #f4f4f5;
+  --bg-sidebar: #ffffff;
+  --bg-stage: #fafafa;
+  --bg-panel: #ffffff;
+  --bg-elevated: #e4e4e7;
+  --bg-input: #ffffff;
+  --border-subtle: #18181b;
+  --text-primary: #09090b;
+  --text-secondary: #27272a;
+  --text-muted: #52525b;
+  --accent: #111111;
+  --accent-contrast: #ffffff;
+}
+
+body.theme-obsidian {
+  --bg-app: #0d0f13;
+  --bg-sidebar: #13161c;
+  --bg-stage: #0f1217;
+  --bg-panel: #181c24;
+  --bg-elevated: #222733;
+  --bg-input: #0b0d11;
+  --border-subtle: #2b3140;
+  --text-primary: #f3f4f6;
+  --text-secondary: #d1d5db;
+  --text-muted: #8b95a5;
+  --accent: #4f8cff;
+  --accent-contrast: #ffffff;
+}
